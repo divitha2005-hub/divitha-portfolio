@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gondu Divitha - Resume</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #030712;
+      --card-bg: rgba(17, 24, 39, 0.45);
+      --border: rgba(255, 255, 255, 0.05);
+      --text-main: #f9fafb;
+      --text-sub: #9ca3af;
+      --accent: #6366f1;
+      --accent-glow: #06b6d4;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      margin: 0;
+      padding: 40px 20px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 40px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Print styling rules */
+    @media print {
+      body {
+        background: #ffffff;
+        color: #000000;
+        padding: 0;
+      }
+      .container {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+        background: transparent;
+        backdrop-filter: none;
+      }
+      .no-print {
+        display: none !important;
+      }
+      a {
+        color: #000000 !important;
+        text-decoration: none;
+      }
+      .section-title {
+        border-bottom: 2px solid #000000 !important;
+      }
+      .tag {
+        border: 1px solid #e2e8f0 !important;
+        background: #f8fafc !important;
+        color: #000000 !important;
+      }
+      hr {
+        border-color: #000000 !important;
+      }
+    }
+
+    .header {
+      text-align: left;
+      margin-bottom: 30px;
+      position: relative;
+    }
+
+    .name {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin: 0;
+      background: linear-gradient(135deg, #6366f1 0%, #06b6d4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    @media print {
+      .name {
+        background: none;
+        -webkit-text-fill-color: initial;
+        color: #000000;
+        font-size: 2.2rem;
+      }
+    }
+
+    .contact-info {
+      font-size: 0.95rem;
+      color: var(--text-sub);
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .contact-info a {
+      color: var(--text-sub);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .contact-info a:hover {
+      color: var(--text-main);
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 5px;
+      margin-top: 35px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      color: var(--text-main);
+    }
+
+    @media print {
+      .section-title {
+        color: #000000;
+        margin-top: 25px;
+        margin-bottom: 10px;
+      }
+    }
+
+    .job-item, .project-item {
+      margin-bottom: 25px;
+    }
+
+    .job-header, .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      margin-bottom: 5px;
+    }
+
+    .job-title, .project-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    @media print {
+      .job-title, .project-title {
+        color: #000000;
+      }
+    }
+
+    .company, .category {
+      font-size: 0.95rem;
+      color: var(--accent-glow);
+      font-weight: 600;
+    }
+
+    @media print {
+      .company, .category {
+        color: #334155;
+      }
+    }
+
+    .duration {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    @media print {
+      .duration {
+        color: #475569;
+      }
+    }
+
+    ul {
+      margin: 8px 0 0 0;
+      padding-left: 20px;
+      color: var(--text-sub);
+      font-size: 0.95rem;
+    }
+
+    @media print {
+      ul {
+        color: #334155;
+      }
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-cols: 1fr;
+      gap: 15px;
+    }
+
+    .skills-category {
+      font-size: 0.95rem;
+      color: var(--text-sub);
+    }
+
+    @media print {
+      .skills-category {
+        color: #000000;
+      }
+    }
+
+    .skills-category strong {
+      color: var(--text-main);
+    }
+
+    @media print {
+      .skills-category strong {
+        color: #000000;
+      }
+    }
+
+    .action-bar {
+      max-width: 800px;
+      margin: 0 auto 20px auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #6366f1 0%, #06b6d4 100%);
+      color: #ffffff;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Print and Go Back actions bar -->
+  <div class="action-bar no-print">
+    <a href="/" class="btn btn-secondary">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+      Go Back
+    </a>
+    <button onclick="window.print()" class="btn btn-primary">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+      Print / Save PDF
+    </button>
+  </div>
+
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <h1 class="name">Gondu Divitha</h1>
+      <div class="contact-info">
+        <a href="mailto:divitha.2005@gmail.com">divitha.2005@gmail.com</a>
+        <span>//</span>
+        <a href="tel:+919515797711">+91 9515797711</a>
+        <span>//</span>
+        <a href="https://linkedin.com/in/gondu-divitha-b9733331" target="_blank">LinkedIn</a>
+      </div>
+    </div>
+
+    <!-- Experience -->
+    <div class="section-title">Professional Experience</div>
+    
+    <div class="job-item">
+      <div class="job-header">
+        <span class="job-title">STEMinHER Hackathon <span class="company">— 1st Place Winner</span></span>
+        <span class="duration">March 2026</span>
+      </div>
+      <ul>
+        <li>Secured 1st place by developing and testing an innovative software solution for an AI-based Agriculture system.</li>
+        <li>Collaborated with a cross-functional team to design real-world, scalable applications addressing industry challenges.</li>
+        <li>Gained hands-on experience with industry workflows and end-to-end software development practices.</li>
+      </ul>
+    </div>
+
+    <div class="job-item">
+      <div class="job-header">
+        <span class="job-title">Code-a-thon <span class="company">— Railway Reservation System</span></span>
+        <span class="duration">July 2024</span>
+      </div>
+      <ul>
+        <li>Developed a Railway Reservation System in C++ implementing core data structures and structured programming concepts.</li>
+        <li>Designed a menu-driven console application to simulate real-world railway booking operations.</li>
+        <li>Secured 2nd Place in the Hackathon among multiple competing teams.</li>
+      </ul>
+    </div>
+
+    <!-- Projects -->
+    <div class="section-title">Projects</div>
+
+    <div class="project-item">
+      <div class="project-header">
+        <span class="project-title">AgriSense AI – Smart Agricultural Advisor</span>
+        <span class="duration">May 2024 — Present</span>
+      </div>
+      <div class="category" style="margin-bottom: 5px; font-size: 0.85rem; font-style: italic;">Web Development | Artificial Intelligence</div>
+      <ul>
+        <li>Developed an AI-powered agricultural advisory system that assists farmers in making crop-related decisions using data-driven insights.</li>
+        <li>Implemented machine learning models to analyze agricultural data and generate recommendations for crop management.</li>
+      </ul>
+    </div>
+
+    <div class="project-item">
+      <div class="project-header">
+        <span class="project-title">Airport Flow Tracker – Passenger Analytics Dashboard</span>
+        <span class="duration">October 2024 — Present</span>
+      </div>
+      <div class="category" style="margin-bottom: 5px; font-size: 0.85rem; font-style: italic;">AI | Data Analytics | Visualization</div>
+      <ul>
+        <li>Developed an AI-driven dashboard to analyze and visualize airport passenger flow.</li>
+        <li>Created interactive dashboards that convert raw airport data into actionable operational insights.</li>
+      </ul>
+    </div>
+
+    <div class="project-item">
+      <div class="project-header">
+        <span class="project-title">Crime Hotspot Prediction System</span>
+        <span class="duration">May 2025</span>
+      </div>
+      <div class="category" style="margin-bottom: 5px; font-size: 0.85rem; font-style: italic;">Data Science | Machine Learning</div>
+      <ul>
+        <li>Analyzed crime datasets to detect patterns, trends, and geographical crime clusters.</li>
+        <li>Implemented data preprocessing, visualization, and predictive modeling for crime risk prediction.</li>
+        <li>Generated insights that can help law enforcement agencies allocate resources more effectively.</li>
+      </ul>
+    </div>
+
+    <!-- Education -->
+    <div class="section-title">Education</div>
+    <div style="font-size: 0.95rem; color: var(--text-sub);">
+      <p style="margin: 0 0 5px 0;"><strong style="color: var(--text-main);">Vellore Institute of Technology (VIT), Vellore</strong></p>
+      <p style="margin: 0 0 5px 0;">Integrated MTech (Software Engineering) — Class of 2028</p>
+      <p style="margin: 0 0 5px 0;">Certified merit in the university | Honors: GPA: 9.54/10.0</p>
+      <p style="margin: 0 0 5px 0; font-style: italic; color: var(--accent-glow);">* Filed 3 Patent Applications in Operating Systems domain — Currently under review at the Indian Patent Office.</p>
+    </div>
+
+    <!-- Skills -->
+    <div class="section-title">Skills</div>
+    <div class="skills-grid">
+      <div class="skills-category">
+        <strong>Proficient:</strong> Python, Pandas, NumPy, Scikit-learn, Data Analysis, Data Visualization, Natural Language Processing (NLP)
+      </div>
+      <div class="skills-category">
+        <strong>Experienced:</strong> HTML, CSS, JavaScript, React, Node.js, Git, REST APIs, DSA
+      </div>
+      <div class="skills-category">
+        <strong>Programming Languages:</strong> Python, Java, C++
+      </div>
+      <div class="skills-category">
+        <strong>Languages:</strong> English, Hindi, Telugu
+      </div>
+    </div>
+
+    <!-- Achievements -->
+    <div class="section-title">Achievements</div>
+    <ul>
+      <li><strong>2nd Place — Hackathon Competition:</strong> Developed a Railway Reservation System using C++ and secured second place among participating teams.</li>
+      <li><strong>Project Recognition — AI & Data Science Projects:</strong> Developed multiple AI and data science projects focusing on real-world problem solving.</li>
+      <li><strong>Active Participation in Technical Hackathons:</strong> Participated in hackathons and collaborative coding events focused on AI, Machine Learning, and Software Engineering.</li>
+      <li><strong>Certificate of Merit:</strong> Earned Certificate of Merit from VIT for outstanding academic performance across three consecutive years, demonstrating consistent excellence.</li>
+    </ul>
+
+  </div>
+
+</body>
+</html>
